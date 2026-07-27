@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-raiknr=zj+m%%p40xyd2x!yudw6g_w+0omfm3_b7ijp9zq56mu
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'homepage',
+    'dashboard',
 ]
 
 MIDDLEWARE = [
@@ -121,3 +122,6 @@ STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, STATIC_URL),
 ]
+
+API_URL = 'https://jsonplaceholder.typicode.com/posts'
+

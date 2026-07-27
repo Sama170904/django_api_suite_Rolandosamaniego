@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html :class="{ 'theme-dark': dark }" x-data="data()" lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Windmill Dashboard - SSR</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              purple: {
+                50: '#f9f5ff',
+                100: '#f4ebff',
+                600: '#7e3af2',
+                700: '#6c2bd9',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="{% static 'css/tailwind.output.css' %}" />
+    <script
+      src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"
+      defer
+    ></script>
+    <script src="{% static 'js/init-alpine.js' %}"></script>
+  </head>
+  <body class="bg-gray-50 dark:bg-gray-900 font-sans antialiased text-gray-800 dark:text-gray-200">
+    <div class="flex h-screen bg-gray-50 dark:bg-gray-900">
+      <div class="flex flex-col flex-1 w-full overflow-y-auto">
+        {% block content %}
+
+          <!-- START - Block content -->
+
+             <div class="flex items-center justify-center h-screen bg-gray-100 w-full">
+                <div class="p-6 bg-white shadow-md rounded">
+                   Block content
+                </div>
+             </div>
+
+          <!-- END - Block content -->
+
+        {% endblock %}
+      </div>
+    </div>
+  </body>
+</html>
